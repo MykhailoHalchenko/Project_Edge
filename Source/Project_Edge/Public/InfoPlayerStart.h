@@ -14,4 +14,7 @@ class PROJECT_EDGE_API AInfoPlayerStart : public APaperCharacter
 {
 	GENERATED_BODY()
 	
+	AInfoPlayerStart();
+
+
 };
