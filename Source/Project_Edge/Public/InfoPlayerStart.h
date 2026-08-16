@@ -92,6 +92,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
 	TObjectPtr<USoundBase> DodgeSound;
 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputAction> PauseAction;
+
 	UPROPERTY(BlueprintReadOnly, Category = "Movement")
 	bool bIsDodging = false;
 
@@ -136,6 +139,7 @@ public:
 	void Attack(const FInputActionValue& Value);
 	void SwitchToMelee(const FInputActionValue& Value);
 	void SwitchToRanged(const FInputActionValue& Value);
+	void TogglePause();
 
 	void ResetDodgeCooldown();
 	void UpdateFacing();

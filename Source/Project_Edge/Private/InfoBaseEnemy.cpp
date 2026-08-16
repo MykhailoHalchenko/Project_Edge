@@ -5,6 +5,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/DamageType.h"
 #include "Kismet/GameplayStatics.h"
+#include "CBaseGameMode.h"
 
 AInfoBaseEnemy::AInfoBaseEnemy()
 {
@@ -266,13 +267,22 @@ void AInfoBaseEnemy::HandleDeath(AActor* Killer)
 	CurrentState = EEnemyState::Death;
 
 	UPaperFlipbook* DeathFlipbook = HealthComponent ? HealthComponent->GetDeathFlipbook() : nullptr;
+	float DeathAnimationDuration = 1.0f; 
 
 	if (GetSprite() && DeathFlipbook)
 	{
 		GetSprite()->SetFlipbook(DeathFlipbook);
 		GetSprite()->SetLooping(false);
 		GetSprite()->PlayFromStart();
+		DeathAnimationDuration = DeathFlipbook->GetTotalDuration();
 	}
 
 	SetActorEnableCollision(false);
+	ACBaseGameMode* GameMode = Cast<ACBaseGameMode>(UGameplayStatics::GetGameMode(this));
+	if (GameMode)
+	{
+		GameMode->AddPlayerStress(StressForKill);
+		GameMode->AddPlayerScore(PointsForKill);
+	}
+	SetLifeSpan(DeathAnimationDuration);
 }

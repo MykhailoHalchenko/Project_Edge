@@ -59,6 +59,12 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	float AttackCooldown = 1.2f;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	int32 PointsForKill = 10;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	int32 StressForKill = 20;
+
 	UPROPERTY(BlueprintReadOnly, Category = "AI")
 	EEnemyState CurrentState = EEnemyState::Idle;
 

@@ -13,6 +13,8 @@
 #include "PaperFlipbook.h"
 #include "Kismet/GameplayStatics.h"
 #include "CollisionShape.h"
+#include "Blueprint/UserWidget.h"
+#include "CBaseGameMode.h"
 
 AInfoPlayerStart::AInfoPlayerStart()
 {
@@ -83,6 +85,7 @@ void AInfoPlayerStart::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 		EnhancedInputComponent->BindAction(AttackAction, ETriggerEvent::Started, this, &AInfoPlayerStart::Attack);
 		EnhancedInputComponent->BindAction(MeleeModeAction, ETriggerEvent::Started, this, &AInfoPlayerStart::SwitchToMelee);
 		EnhancedInputComponent->BindAction(RangedModeAction, ETriggerEvent::Started, this, &AInfoPlayerStart::SwitchToRanged);
+		EnhancedInputComponent->BindAction(PauseAction, ETriggerEvent::Started, this, &AInfoPlayerStart::TogglePause);
 	}
 }
 
@@ -141,7 +144,10 @@ void AInfoPlayerStart::Dodge(const FInputActionValue& Value)
 	SetAnimState(EPlayerAnimState::Dodge);
 
 	GetWorldTimerManager().SetTimer(DodgeCooldownTimerHandle, this, &AInfoPlayerStart::ResetDodgeCooldown, DodgeCooldown, false);
-	UGamePlayStatics::PlaySoundAtLocation(this, DodgeSound, GetActorLocation());
+	if (DodgeSound)
+	{
+		UGameplayStatics::PlaySoundAtLocation(this, DodgeSound, GetActorLocation());
+	}
 }
 
 void AInfoPlayerStart::Attack(const FInputActionValue& Value)
@@ -215,6 +221,30 @@ void AInfoPlayerStart::SwitchToRanged(const FInputActionValue& Value)
 	{
 		CurrentAttackMode = EAttackMode::Ranged;
 		OnAttackModeChanged(CurrentAttackMode);
+	}
+}
+
+void AInfoPlayerStart::TogglePause()
+{
+	APlayerController* PC = Cast<APlayerController>(GetController());
+	if (!PC)
+	{
+		return; 
+	}
+
+	bool bIsCurrentlyPaused = UGameplayStatics::IsGamePaused(this);
+	PC->SetPause(!bIsCurrentlyPaused);
+
+	if (!bIsCurrentlyPaused) 
+	{
+		PC->bShowMouseCursor = true;
+		PC->SetInputMode(FInputModeGameAndUI());
+	}
+	else 
+	{
+		PC->bShowMouseCursor = false;
+		PC->SetInputMode(FInputModeGameOnly());
+
 	}
 }
 
@@ -353,4 +383,5 @@ void AInfoPlayerStart::HandleDeath(AActor* Killer)
 		GetSprite()->SetLooping(false);
 		GetSprite()->PlayFromStart();
 	}
+	DisableInput(Cast<APlayerController>(GetController()));
 }
