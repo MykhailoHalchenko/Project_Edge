@@ -9,6 +9,7 @@ ACBaseGameMode::ACBaseGameMode()
 {
 	CurrentStress = 0;
 	MaxStress = 100;
+	CurrentScore = 0;
 }
 
 void ACBaseGameMode::AddPlayerStress(int32 Amount)

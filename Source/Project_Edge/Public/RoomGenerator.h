@@ -47,13 +47,13 @@ public:
 	ARoomGenerator();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Infinite Map")
-	UPaperTileSet* EnvironmentTileSet;
+	TObjectPtr<UPaperTileSet> EnvironmentTileSet;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Infinite Map")
-	UPaperTileSet* PropsTileSet;
+	TObjectPtr<UPaperTileSet> PropsTileSet;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Infinite Map")
-	UPaperTileSet* BoxesTileSet;
+	TObjectPtr<UPaperTileSet> BoxesTileSet;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Infinite Map")
 	int32 TileSize;
@@ -95,16 +95,16 @@ protected:
 	FRandomStream Stream;
 
 	UPROPERTY()
-	UPaperTileMap* TileMap;
+	TObjectPtr<UPaperTileMap> TileMap;
 
 	UPROPERTY()
-	UPaperTileLayer* EnvironmentLayer;
+	TObjectPtr<UPaperTileLayer> EnvironmentLayer;
 
 	UPROPERTY()
-	UPaperTileLayer* PropsLayer;
+	TObjectPtr<UPaperTileLayer> PropsLayer;
 
 	UPROPERTY()
-	UPaperTileLayer* BoxesLayer;
+	TObjectPtr<UPaperTileLayer> BoxesLayer;
 
 	TMap<FIntPoint, FTileChunk> LoadedChunks;
 

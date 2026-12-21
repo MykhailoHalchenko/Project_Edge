@@ -1,0 +1,55 @@
+{
+	"FileVersion": 3,
+	"Version": 34,
+	"VersionName": "2.2.5",
+	"FriendlyName": "PaperZD",
+	"Description": "Animation Graph and Notify Support for 2D Development",
+	"Category": "Other",
+	"CreatedBy": "Critical Failure Studio",
+	"CreatedByURL": "http://www.criticalfailure-studio.com",
+	"DocsURL": "",
+	"MarketplaceURL": "com.epicgames.launcher://ue/marketplace/content/c4b43502026047d89296cd7bffd92828",
+	"SupportURL": "",
+	"EngineVersion": "5.9.0",
+	"CanContainContent": true,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "PaperZD",
+			"Type": "Runtime",
+			"LoadingPhase": "PreDefault",
+			"PlatformAllowList": [
+				"Win64",
+				"Linux",
+				"Mac",
+				"Android",
+				"IOS"
+			]
+		},
+		{
+			"Name": "PaperZDEditor",
+			"Type": "UncookedOnly",
+			"LoadingPhase": "PreDefault",
+			"PlatformAllowList": [
+				"Win64",
+				"Linux",
+				"Mac"
+			]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "Paper2D",
+			"Enabled": true
+		},
+		{
+			"Name": "Niagara",
+			"Enabled": true
+		},
+		{
+			"Name": "Cascade",
+			"Enabled": true,
+			"Optional": true
+		}
+	]
+}
